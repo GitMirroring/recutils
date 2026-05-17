@@ -1,3 +1,8 @@
+2026-05-17  Jose E. Marchesi  <jemarch@gnu.org>
+
+	* src/rec-int.c (rec_int_check_field_type): Error out if a foreign
+	key refers to a record set that doesn't feature a key.
+
 2023-09-03  Craig Mason-Jones <craig@lateral.co.za>
 
 	* torture/utils/recsel.sh (recsel-confidential-12): New test.

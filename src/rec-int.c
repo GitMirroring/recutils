@@ -1253,19 +1253,32 @@ rec_int_check_field_type (rec_db_t db,
           if (rset)
             {
               const char *key = rec_rset_key (rset);
-              rec_type_t key_type = rec_rset_get_field_type (rset, key);
 
-              if (key_type)
+              if (key == NULL)
                 {
-                  if (!rec_type_check (key_type, rec_field_value (field), &errors_str))
+                  if (errors)
+                    ADD_ERROR (errors,
+                               "%s:%s: error: %s\n",
+                               rec_field_source (field), rec_field_location_str (field),
+                               "foreign key referring to record set without a key");
+                  res = false;
+                }
+              else
+                {
+                  rec_type_t key_type = rec_rset_get_field_type (rset, key);
+
+                  if (key_type)
                     {
-                      if (errors)
-                        ADD_ERROR (errors,
-                                   "%s:%s: error: %s\n",
-                                   rec_field_source (field), rec_field_location_str (field),
-                                   errors_str);
-                      free (errors_str);
-                      res = false;
+                      if (!rec_type_check (key_type, rec_field_value (field), &errors_str))
+                        {
+                          if (errors)
+                            ADD_ERROR (errors,
+                                       "%s:%s: error: %s\n",
+                                       rec_field_source (field), rec_field_location_str (field),
+                                       errors_str);
+                          free (errors_str);
+                          res = false;
+                        }
                     }
                 }
             }
