@@ -183,7 +183,6 @@ field_cb (void *s, size_t len, void *data)
   char *field_name;
   rec_field_t field;
   struct csv2rec_ctx *ctx;
-  size_t i;
 
   ctx = (struct csv2rec_ctx *) data;
   str = xmalloc (len + 1);
@@ -198,20 +197,16 @@ field_cb (void *s, size_t len, void *data)
         ctx->field_names =
           realloc (ctx->field_names, ((ctx->num_field_names / ALLOC_FIELDS) + 1) * (sizeof(char *) * ALLOC_FIELDS));
 
-      /* Normalize the name: spaces and tabs are turned into dashes
-         '_'.  */
-      for (i = 0; i < strlen (str); i++)
-        {
-          if ((str[i] == ' ') || (str[i] == '\t'))
-            str[i] = '_';
-        }
-
-      /* Verify that it is a valid field name.  */
-      field_name = str;
-      if (!rec_field_name_p (field_name))
+      /* Normalize the name: characters that are not valid in a field
+         name (such as spaces, tabs and dots) are turned into
+         underscores '_'.  rec_field_name_normalise returns NULL when
+         the name cannot be turned into a valid field name.  */
+      field_name = rec_field_name_normalise (str);
+      if (!field_name)
         recutl_fatal (_("invalid field name '%s' in header\n"),
                       str);
-      ctx->field_names[ctx->num_field_names++] = str;
+      free (str);
+      ctx->field_names[ctx->num_field_names++] = field_name;
     }
   else
     {
