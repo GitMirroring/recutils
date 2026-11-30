@@ -1057,7 +1057,7 @@ Foo: foo
 Foo: bar
 '
 
-test_declare_input_file type-rec-nokey \
+test_declare_input_file type-rec-nokey-invalid \
 '%rec: foo
 %type: Foo rec bar
 
@@ -2333,11 +2333,10 @@ test_tool recfix-type-rec-norset ok \
           '--check' \
           type-rec-norset \
           ''
-test_tool recfix-type-rec-nokey ok \
+test_tool recfix-type-rec-nokey-invalid xfail \
           recfix \
           '--check' \
-          type-rec-nokey \
-          ''
+          type-rec-nokey-invalid
 
 test_tool recfix-type-rec-key-notype ok \
           recfix \
