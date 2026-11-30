@@ -509,6 +509,12 @@ rec_db_add_random_indexes (size_t **index,
   char random_state[128];
   struct random_data random_data;
 
+  /* Sampling without replacement cannot select more than LIMIT
+     records.  This also makes an empty record set produce an empty
+     index.  */
+  if (num > limit)
+    num = limit;
+
   *index = malloc (sizeof(size_t) * ((num + 1) * 2));
   if (*index == NULL)
     /* Out of memory.  */

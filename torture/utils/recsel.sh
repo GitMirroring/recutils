@@ -33,6 +33,10 @@ test_init "recsel"
 
 test_declare_input_file empty-file ''
 
+test_declare_input_file empty-rset \
+'%rec: Foo
+'
+
 test_declare_input_file one-record \
 'field1: value1
 field2: value2
@@ -1411,6 +1415,12 @@ field3: value33
 
 field1: foo
 '
+
+test_tool recsel-random-empty ok \
+          recsel \
+          '-m 1' \
+          empty-rset \
+          ''
 
 test_tool recsel-random-all ok \
           recsel \
