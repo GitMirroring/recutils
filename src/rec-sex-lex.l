@@ -231,17 +231,18 @@ rec_sex_lex_extract_index (char *str,
   else
     {
       p++; /* Pass the [.  */
-      while (*p != ']')
+      while (*p != 0 && *p != ']')
         {
+          if (aux_size >= (int) sizeof (aux) - 1)
+            return false;
           aux[aux_size++] = *p;
           p++;
         }
+      if (*p != ']')
+        return false;
       aux[aux_size] = 0;
 
-      if (!rec_atoi (aux, num))
-        res = false;
-
-      res = true;
+      res = rec_atoi (aux, num);
     }
 
   return res;
