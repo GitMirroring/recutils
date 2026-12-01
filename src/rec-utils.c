@@ -25,6 +25,7 @@
 #define _(str) dgettext (PACKAGE, str)
 #include <string.h>
 #include <locale.h>
+#include <errno.h>
 
 #include <rec-utils.h>
 
@@ -166,33 +167,21 @@ rec_extract_type (const char *str)
 bool
 rec_parse_int (const char **str, int *num)
 {
-  bool ret;
-  const char *p, *b;
-  char number[30];
+  if (str == NULL)
+    return false;
 
-  ret = true;
-  p = *str;
 
-  b = p;
-  while (rec_digit_p (*p)
-         || ((p == b) && (*p == '-'))
-         || ((*p >= 'a') && (*p <= 'f'))
-         || ((*p >= 'A') && (*p <= 'F'))
-         || (*p == 'x')
-         || (*p == 'X'))
-    {
-      number[p - b] = *p;
-      p++;
-    }
-  number[p - b] = '\0';
+  const char *p = *str;
+  char *end;
 
-  if (!rec_atoi (number, num))
-    ret = false;
+  errno = 0;
+  long int li = strtol (p, &end, 0 /* base */);
+  if (*p == '\0' || errno == EINVAL || errno == ERANGE || end == p)
+    return false;
 
-  if (ret)
-    *str = p;
-
-  return ret;
+  *num = (int) li;
+  *str = end;
+  return true;
 }
 
 bool
