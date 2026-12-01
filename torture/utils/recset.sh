@@ -98,6 +98,14 @@ field2: value32
 field3: value33
 '
 
+test_declare_input_file comment-block \
+'# a
+# b
+# c
+
+Epoch: 0
+'
+
 test_declare_input_file empty ''
 
 #
@@ -488,7 +496,18 @@ test_tool recset-random-one ok \
 field2: XXX
 field3: value3
 '
- 
+
+test_tool recsel-comment-block ok \
+          recset \
+          '-f Epoch -S 0' \
+          comment-block \
+'# a
+# b
+# c
+
+Epoch: 0
+'
+
 #
 # Cleanup.
 #
