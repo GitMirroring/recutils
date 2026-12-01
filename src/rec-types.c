@@ -663,7 +663,7 @@ rec_type_parse_regexp_type (const char *str, rec_type_t type)
   p++;
 
   i = 0;
-  while (*p)
+  while (*p && i < 200)
     {
       if (*p == delim_char)
         {
