@@ -58,7 +58,7 @@ enum
 {
   COMMON_ARGS,
   RECORD_SELECTION_ARGS,
-  NAME_ARG,
+  FIELD_ARG,
   VALUE_ARG,
   FORCE_ARG,
   VERBOSE_ARG,
@@ -75,7 +75,7 @@ static const struct option GNU_longOptions[] =
     COMMON_LONG_ARGS,
     RECORD_SELECTION_LONG_ARGS,
     {"type", required_argument, NULL, TYPE_ARG},
-    {"name", required_argument, NULL, NAME_ARG},
+    {"field", required_argument, NULL, FIELD_ARG},
     {"value", required_argument, NULL, VALUE_ARG},
     {"force", no_argument, NULL, FORCE_ARG},
     {"verbose", no_argument, NULL, VERBOSE_ARG},
@@ -172,7 +172,7 @@ void recins_parse_args (int argc,
         case VERBOSE_ARG:
           recins_verbose = true;
           break;
-        case NAME_ARG:
+        case FIELD_ARG:
         case 'f':
           if (field != NULL)
             {

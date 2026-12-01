@@ -169,14 +169,14 @@ Class: B
 
 test_tool recins-empty ok \
           recins \
-          '-f field1 -v "value1"' \
+          '--field=field1 -v "value1"' \
           empty-file \
 'field1: value1
 '
 
 test_tool recins-empty-with-type ok \
           recins \
-          '-t Type1 -f field1 -v "value1"' \
+          '-t Type1 -f field1 --value="value1"' \
           empty-file \
 '%rec: Type1
 
