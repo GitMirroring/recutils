@@ -1431,6 +1431,13 @@ test_declare_input_file range-with-trailing-garbage \
 
 Bar: 5 foo
 '
+
+test_declare_input_file too-long-enum-value \
+'%rec: Foo
+%type: Bar enum A B C
+
+Bar: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+'
                        
 #
 # Declare tests.
@@ -2476,6 +2483,11 @@ test_tool recfix-range-with-trailing-garbage xfail \
           recfix \
           '--check' \
           range-with-trailing-garbage
+
+test_tool recfix-too-long-enum-value xfail \
+          recfix \
+          '--check' \
+          too-long-enum-value
 
 #
 # Cleanup.

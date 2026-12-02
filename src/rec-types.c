@@ -539,11 +539,13 @@ rec_type_check_enum (rec_type_t type,
 
       b = p;
       while (p && (rec_letter_p (*p)
-                   || rec_letter_p (*p)
                    || rec_digit_p (*p)
                    || (*p == '_')
                    || (*p == '-')))
         {
+          if ((size_t) (p - b) >= sizeof (name) - 1)
+            goto error;
+
           name[p - b] = *p;
           p++;
         }
@@ -555,9 +557,10 @@ rec_type_check_enum (rec_type_t type,
           return true;
     }
 
-  if (errors)
-    rec_buf_puts (_("invalid enum value."), errors);
+ error:
 
+  if (errors)
+    rec_buf_puts (_("invalid enum value"), errors);
   return false;
 }
 
