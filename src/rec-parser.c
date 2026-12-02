@@ -1018,6 +1018,8 @@ rec_parse_db (rec_parser_t parser,
 
   if (ret)
     *db = new;
+  else
+    rec_db_destroy (new);
 
   return ret;
 }
