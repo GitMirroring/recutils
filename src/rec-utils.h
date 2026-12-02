@@ -67,7 +67,7 @@ bool rec_blank_p (char c);
 bool rec_digit_p (char c);
 bool rec_letter_p (char c);
 bool rec_parse_int (const char **str, int *num);
-void rec_skip_blanks (const char **str);
+bool rec_skip_blanks (const char **str);
 bool rec_parse_regexp (const char **str, const char *re, char **result);
 
 /* String utilities.  */

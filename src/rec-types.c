@@ -380,31 +380,43 @@ rec_type_check_range (rec_type_t type,
   const char *p;
   int num;
   char *tmp;
+  char *reason = NULL;
 
   p = str;
 
-  rec_skip_blanks (&p);
-  if (!rec_parse_int (&p, &num))
-    {
-      if (errors)
-        rec_buf_puts (_("invalid 'range' value."), errors);
+  /* Range fields should contain exactly one number and nothing
+     else.  */
 
-      return false;
+  if (!rec_skip_blanks (&p)
+      || !rec_parse_int (&p, &num)
+      || !rec_skip_blanks (&p)
+      || *p != '\0')
+    {
+      reason = strdup ("must be a number");
+      goto error;
     }
 
-  ret = ((num >= type->data.range[0])
-         && (num <= type->data.range[1]));
-  if (!ret && errors)
+  if (num < type->data.range[0] || num > type->data.range[1])
     {
-      if (asprintf (&tmp, _("expected an integer between %d and %d."),
-                    type->data.range[0], type->data.range[1]) != -1)
+      if (asprintf (&reason, _("expected an integer between %d and %d."),
+                    type->data.range[0], type->data.range[1]) == -1)
         {
-          rec_buf_puts (tmp, errors);
-          free (tmp);
+          reason = NULL;
         }
+      goto error;
     }
 
-  return ret;
+  return true;
+
+error:
+  if (errors)
+    {
+      rec_buf_puts (_("invalid 'range' value: "), errors);
+      if (reason)
+        rec_buf_puts (reason, errors);
+    }
+  free (reason);
+  return false;
 }
 
 static bool

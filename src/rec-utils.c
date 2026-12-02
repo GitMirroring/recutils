@@ -238,7 +238,7 @@ rec_parse_regexp (const char **str, const char *re, char **result)
   return ret;
 }
 
-void
+bool
 rec_skip_blanks (const char **str)
 {
   const char *p;
@@ -248,6 +248,7 @@ rec_skip_blanks (const char **str)
     p++;
 
   *str = p;
+  return true;
 }
 
 bool

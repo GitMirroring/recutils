@@ -1424,7 +1424,14 @@ Status: DOING
 Reporter: Hao Wu
 Time: Mon Feb  3 14:35:03 CST 2020
 '                        
-                        
+
+test_declare_input_file range-with-trailing-garbage \
+'%rec: Foo
+%type: Bar range 0 10
+
+Bar: 5 foo
+'
+                       
 #
 # Declare tests.
 #
@@ -2464,6 +2471,11 @@ test_tool recfix-multiple-singulars xfail \
           recfix \
           '--check' \
           multiple-singulars
+
+test_tool recfix-range-with-trailing-garbage xfail \
+          recfix \
+          '--check' \
+          range-with-trailing-garbage
 
 #
 # Cleanup.
