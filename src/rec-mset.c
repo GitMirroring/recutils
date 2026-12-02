@@ -314,6 +314,7 @@ rec_mset_sort (rec_mset_t mset)
   rec_mset_elem_t elem;
   gl_list_iterator_t iter;
   gl_list_t list;
+  size_t saved_count[MAX_NTYPES];
 
   /* Save a reference to the old gnulib list and create a new, empty
      one.  */
@@ -327,6 +328,15 @@ rec_mset_sort (rec_mset_t mset)
   if (!mset->elem_list)
     /* Out of memory.  */
     return NULL;
+
+  /* Reset per-type counters in the mset.  We also have to save the
+     original counters so we can restore them in case of error,
+     below.  */
+  for (size_t t = 0; t < MAX_NTYPES; ++t)
+    {
+      saved_count[t] = mset->count[t];
+      mset->count[t] = 0;
+    }
 
   /* Iterate on the old list getting the data of the elements and
      inserting it into the new sorted gl_list.  */
@@ -345,6 +355,8 @@ rec_mset_sort (rec_mset_t mset)
 
           gl_list_free (mset->elem_list);
           mset->elem_list = list;
+          for (size_t t = 0; t < MAX_NTYPES; t++)
+            mset->count[t] = saved_count[t];
           return NULL;
         }
 

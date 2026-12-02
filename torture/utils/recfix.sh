@@ -1438,6 +1438,16 @@ test_declare_input_file too-long-enum-value \
 
 Bar: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 '
+
+test_declare_input_file sort-two-fields \
+'%rec: T
+%sort: Id
+%size: 2
+
+Id: 2
+
+Id: 1
+'
                        
 #
 # Declare tests.
@@ -2488,6 +2498,19 @@ test_tool recfix-too-long-enum-value xfail \
           recfix \
           '--check' \
           too-long-enum-value
+
+test_tool recfix-sort-two-fields ok \
+          recfix \
+          '--sort' \
+          sort-two-fields \
+'%rec: T
+%sort: Id
+%size: 2
+
+Id: 1
+
+Id: 2
+'
 
 #
 # Cleanup.
