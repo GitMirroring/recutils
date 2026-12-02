@@ -85,6 +85,10 @@ field2: value32
 field3: value33
 '
 
+test_declare_input_file nonl \
+'a: 1
+b:'
+
 #
 # Declare tests.
 #
@@ -155,6 +159,13 @@ test_tool recinf-invalid xfail \
           recinf \
           '' \
           invalid
+
+test_tool recinf-nonl ok \
+          recinf \
+          '' \
+          nonl \
+'1
+'
 
 #
 # Cleanup

@@ -233,8 +233,7 @@ rec_parse_field_value (rec_parser_t parser,
   rec_buf_t buf;
 
   /* Sanity check */
-  if (rec_parser_eof (parser)
-      || rec_parser_error (parser))
+  if (rec_parser_error (parser))
     return false;
 
   c = '\0';
