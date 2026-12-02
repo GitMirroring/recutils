@@ -363,11 +363,10 @@ Please report this!\n");
 
             res.type = REC_SEX_VAL_INT;
 
-            if (op2 != 0)
+            if (op2 != 0 && !(op1 == INT_MIN && op2 == -1))
               res.int_val = op1 / op2;
             else
               {
-                /* Error: division by zero */
                 *status = false;
                 return res;
               }
@@ -389,7 +388,7 @@ Please report this!\n");
 
         res.type = REC_SEX_VAL_INT;
 
-        if (op2 != 0)
+        if (op2 != 0 && !(op1 == INT_MIN && op2 == -1))
           res.int_val = op1 % op2;
         else
           {

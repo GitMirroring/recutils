@@ -448,6 +448,11 @@ foo: 9
 bar: -9
 '
 
+test_declare_input_file sigfpe-int-min-sex \
+'Name: foo
+Age: 30
+'
+
 #
 # Declare tests
 #
@@ -813,6 +818,18 @@ field3: value33
 '
 
 # Selection expressions.
+
+test_tool recsel-sigfpe-int-min-sex-div ok \
+          recsel \
+          '-e "-2147483648 / -1"' \
+          sigfpe-int-min-sex \
+          ''
+
+test_tool recsel-sigfpe-int-min-sex-mod ok \
+          recsel \
+          '-e "-2147483648 % -1"' \
+          sigfpe-int-min-sex \
+          ''
 
 test_tool recsel-sex-integer-equal ok \
           recsel \
