@@ -20,6 +20,8 @@
 #include <config.h>
 
 #include <stdlib.h>
+#include <limits.h>
+#include <intprops.h>
 #include <string.h>
 #include <regex.h>
 #include <parse-datetime.h>
@@ -270,6 +272,11 @@ Please report this!\n");
 
             res.type = REC_SEX_VAL_INT;
             res.int_val = op1 + op2;
+            if (INT_ADD_WRAPV (op1, op2, &res.int_val))
+              {
+                *status = false;
+                return res;
+              }
           }
 
         break;
@@ -332,6 +339,11 @@ Please report this!\n");
 
             res.type = REC_SEX_VAL_INT;
             res.int_val = op1 * op2;
+            if (INT_MULTIPLY_WRAPV (op1, op2, &res.int_val))
+              {
+                *status = false;
+                return res;
+              }
           }
 
         break;
