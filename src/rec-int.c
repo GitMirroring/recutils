@@ -795,20 +795,19 @@ does not exist\n"),
               rec_sex_t sex = rec_sex_new (false);
               if (sex)
                 {
-                  if (rec_sex_compile (sex, field_value))
-                    {
-                      rec_sex_destroy (sex);
-                    }
-                  else
+                  if (!rec_sex_compile (sex, field_value))
                     {
                       ADD_ERROR (errors,
-                                 _("%s:%s: error: value for %s[%zd] is not a valid selection expression\n"),
+                                 _("%s:%s: error:\
+ value for %s[%zd] is not a valid selection expression\n"),
                                  rec_record_source (descriptor),
                                  rec_record_location_str (descriptor),
                                  rec_field_name (field),
                                  rec_record_get_field_index_by_name (descriptor, field));
                       res++;
                     }
+
+                    rec_sex_destroy (sex);
                 }
               else
                 {
