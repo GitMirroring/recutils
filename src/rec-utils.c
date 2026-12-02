@@ -26,6 +26,7 @@
 #include <string.h>
 #include <locale.h>
 #include <errno.h>
+#include <limits.h>
 
 #include <rec-utils.h>
 
@@ -176,7 +177,11 @@ rec_parse_int (const char **str, int *num)
 
   errno = 0;
   long int li = strtol (p, &end, 0 /* base */);
-  if (*p == '\0' || errno == EINVAL || errno == ERANGE || end == p)
+  if (*p == '\0'
+      || errno == EINVAL
+      || errno == ERANGE
+      || end == p
+      || (li < INT_MIN || li > INT_MAX))
     return false;
 
   *num = (int) li;
