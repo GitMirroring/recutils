@@ -1153,7 +1153,8 @@ void rec_rset_set_descriptor_pos (rec_rset_t rset, size_t position);
 char *rec_rset_url  (rec_rset_t rset);
 
 /* Return the type name of a record set.  NULL is returned if the
-   record set does not feature a record descriptor.  */
+   record set does not feature a record descriptor or if the %rec
+   entry in the record descriptor is not well-formed.  */
 
 char *rec_rset_type (rec_rset_t rset);
 

@@ -31,6 +31,12 @@ test_init "recinf"
 
 test_declare_input_file empty-file ''
 
+test_declare_input_file invalid-rec-name \
+                        '%rec: 123
+
+Name: x
+'
+
 test_declare_input_file invalid \
 'foo: bar
 bar: baz
@@ -82,6 +88,12 @@ field3: value33
 #
 # Declare tests.
 #
+
+test_tool recinf-invalid-rec-name ok \
+          recinf \
+          '-t foo' \
+          invalid-rec-name \
+          ''
 
 test_tool recinf-empty ok \
           recinf \

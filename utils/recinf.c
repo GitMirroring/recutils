@@ -129,10 +129,11 @@ print_info_file (FILE *in,
         {
           rset = rec_db_get_rset (db, position);
           descriptor = rec_rset_descriptor (rset);
+          char *type = rec_rset_type (rset);
 
           if (recinf_type
               && descriptor
-              && (strcmp (rec_rset_type (rset), recinf_type) != 0))
+              && (type == NULL || strcmp (type, recinf_type) != 0))
             continue;
 
           if (recinf_descriptor)
@@ -163,7 +164,13 @@ print_info_file (FILE *in,
                   if (!recinf_names_only)
                     fprintf (stdout, "%zd ", rec_rset_num_records (rset));
 
-                  fprintf (stdout, "%s\n", rec_rset_type (rset));
+                  rec_field_t rec_field
+                    = rec_record_get_field_by_name (descriptor,
+                                                    rec_std_field_name (REC_FIELD_REC),
+                                                    0);
+
+                  if (rec_field)
+                    fprintf (stdout, "%s\n", rec_field_value (rec_field));
                 }
               else
                 {
