@@ -1160,9 +1160,13 @@ rec_type_reg_add (rec_type_reg_t reg,
 
   if (i == reg->num_types)
     {
-      reg->types =
-        realloc (reg->types,
-                 ((i / REC_TYPE_REG_ALLOC_TYPES) + 1) * (sizeof (struct rec_type_reg_entry_s *) * REC_TYPE_REG_ALLOC_TYPES));
+      struct rec_type_reg_entry_s *tmp
+        = realloc (reg->types,
+                   ((i / REC_TYPE_REG_ALLOC_TYPES) + 1)
+                   * (sizeof (struct rec_type_reg_entry_s) * REC_TYPE_REG_ALLOC_TYPES));
+      if (tmp == NULL)
+        return;
+      reg->types = tmp;
       reg->num_types++;
     }
 
@@ -1198,9 +1202,13 @@ rec_type_reg_add_synonym (rec_type_reg_t reg,
 
   if (i == reg->num_types)
     {
-      reg->types =
-        realloc (reg->types,
-                 ((i / REC_TYPE_REG_ALLOC_TYPES) + 1) * (sizeof (struct rec_type_reg_entry_s *) * REC_TYPE_REG_ALLOC_TYPES));
+      struct rec_type_reg_entry_s *tmp
+        = realloc (reg->types,
+                   ((i / REC_TYPE_REG_ALLOC_TYPES) + 1)
+                   * (sizeof (struct rec_type_reg_entry_s) * REC_TYPE_REG_ALLOC_TYPES));
+      if (tmp == NULL)
+        return;
+      reg->types = tmp;
       reg->num_types++;
     }
 

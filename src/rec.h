@@ -687,12 +687,15 @@ rec_type_reg_t rec_type_reg_new (void);
 void rec_type_reg_destroy (rec_type_reg_t reg);
 
 /* Insert a new type in the type registry.  If a type with the same
-   name already exists in the registry then it gets replaced.  */
+   name already exists in the registry then it gets replaced.  In case
+   of some other error condition such as out of memory, the registry
+   is left untouched.  */
 void rec_type_reg_add (rec_type_reg_t reg, rec_type_t type);
 
 /* Insert a new type in the type registry as a synonim of another
    type.  If a type with the same name already exists in the registry
-   then it gets replaced.  */
+   then it gets replaced.  In case of some other error condition such
+   as out of memory, the registry is left untouched.  */
 void rec_type_reg_add_synonym (rec_type_reg_t reg, const char *type_name,
                                const char *to_name);
 
