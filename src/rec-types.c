@@ -1089,9 +1089,12 @@ rec_type_destroy (rec_type_t type)
         {
           for (i = 0; i < type->size; i++)
             free (type->data.names[i]);
+          free (type->data.names);
         }
       else if (type->kind == REC_TYPE_REGEXP)
         regfree (&type->data.regexp);
+      else if (type->kind == REC_TYPE_REC)
+        free (type->data.recname);
 
       free (type->name);
       free (type);
@@ -1264,6 +1267,7 @@ rec_type_name (rec_type_t type)
 void
 rec_type_set_name (rec_type_t type, const char *name)
 {
+  free (type->name);
   type->name = strdup (name);
 }
 
@@ -1273,6 +1277,9 @@ rec_type_equal_p (rec_type_t type1,
 {
   bool ret;
   size_t i;
+
+  if (type1 == NULL || type2 == NULL)
+    return false;
 
   ret = true;
 

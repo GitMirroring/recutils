@@ -625,7 +625,7 @@ const char *rec_type_rec (rec_type_t type);
 
 /* Get and set the name of a type.  Types are created anonymous by
    rec_type_new, so the getter will return NULL unless a name is
-   set.  */
+   set.  It is also possible to set NULL for an anonymous */
 const char *rec_type_name (rec_type_t type);
 void rec_type_set_name (rec_type_t type, const char *name);
 
