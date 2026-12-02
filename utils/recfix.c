@@ -1,6 +1,6 @@
 /* recfix.c - Fix and analyze a recfile.  */
 
-/* Copyright (C) 2010-2022 Jose E. Marchesi */
+/* Copyright (C) 2010-2026 Jose E. Marchesi */
 
 /* This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -289,6 +289,7 @@ recfix_check_database (rec_db_t db)
                            buf) == 0);
   rec_buf_close (buf);
   fprintf (stderr, "%s", errors);
+  free (errors);
 
   return ret;
 }

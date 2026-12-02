@@ -267,5 +267,6 @@ main (int argc, char *argv[])
   if (db && recfmt_template)
     recfmt_process_db (db, recfmt_template);
 
+  rec_db_destroy (db);
   return EXIT_SUCCESS;
 }
