@@ -45,11 +45,7 @@ rec_sex_parser_new (void)
   new = malloc (sizeof (struct rec_sex_parser_s));
   if (new)
     {
-      new->in = NULL;
-      new->index = 0;
-      new->case_insensitive = false;
-
-      /* Initialize the sexy scanner.  */
+      memset (new,  0, sizeof (struct rec_sex_parser_s));
       sexlex_init (&(new->scanner));
       sexset_extra (new, new->scanner);
     }
