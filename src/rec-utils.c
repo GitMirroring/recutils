@@ -309,8 +309,8 @@ size_t
 rec_extract_size (const char *str)
 {
   const char *p;
-  char *condition_str;
-  int res;
+  char *condition_str = NULL;
+  int res = 0;
 
   if (!rec_match (str, REC_INT_SIZE_RE))
     return 0;
@@ -318,8 +318,12 @@ rec_extract_size (const char *str)
   p = str;
   rec_skip_blanks (&p);
   rec_parse_regexp (&p, "^[><]=?", &condition_str);
+  free (condition_str);
   rec_skip_blanks (&p);
   rec_parse_int (&p, &res);
+
+  if (res < 0)
+    res = 0;;
 
   return (size_t) res;
 }
