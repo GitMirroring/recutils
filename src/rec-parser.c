@@ -536,6 +536,8 @@ rec_parser_destroy (rec_parser_t parser)
 {
   if (parser)
     {
+      if (parser->prev_descriptor)
+        rec_record_destroy (parser->prev_descriptor);
       free (parser->source);
       free (parser);
     }
