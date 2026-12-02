@@ -247,6 +247,7 @@ this line contains %lu fields, but %lu header fields were read\n"),
                            (void *) field, MSET_ANY);
         }
 
+      free (str);
       ctx->num_fields++;
     }
 }
