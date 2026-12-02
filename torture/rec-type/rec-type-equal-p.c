@@ -7,7 +7,7 @@
  *
  */
 
-/* Copyright (C) 2010-2022 Jose E. Marchesi */
+/* Copyright (C) 2010-2026 Jose E. Marchesi */
 
 /* This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -107,6 +107,12 @@ START_TEST(rec_type_equal_p_nominal)
 
   type1 = rec_type_new ("enum A B C");
   type2 = rec_type_new ("enum B C A D");
+  fail_if (rec_type_equal_p (type1, type2));
+  rec_type_destroy (type1);
+  rec_type_destroy (type2);
+
+  type1 = rec_type_new ("enum A B C");
+  type2 = rec_type_new ("enum X Y C");
   fail_if (rec_type_equal_p (type1, type2));
   rec_type_destroy (type1);
   rec_type_destroy (type2);

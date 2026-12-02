@@ -1200,8 +1200,13 @@ rec_type_reg_add_synonym (rec_type_reg_t reg,
         }
     }
 
-
-  /* If we need to add a new entry then allocate it.  */
+  /* Note that we need to allocate some stuff and not touch 'reg' in
+     case of out of memory condition.  */
+  
+  char *dup_type_name = strdup (type_name);
+  char *dup_to_type = strdup (to_type);
+  if (dup_type_name == NULL || dup_to_type == NULL)
+    goto done;
 
   if (i == reg->num_types)
     {
@@ -1210,15 +1215,20 @@ rec_type_reg_add_synonym (rec_type_reg_t reg,
                    ((i / REC_TYPE_REG_ALLOC_TYPES) + 1)
                    * (sizeof (struct rec_type_reg_entry_s) * REC_TYPE_REG_ALLOC_TYPES));
       if (tmp == NULL)
-        return;
+        goto done;
       reg->types = tmp;
       reg->num_types++;
     }
 
-  reg->types[i].type_name = strdup (type_name);
-  reg->types[i].to_type = strdup (to_type);
+  reg->types[i].type_name = dup_type_name;
+  reg->types[i].to_type = dup_to_type;
   reg->types[i].type = NULL;
   reg->types[i].visited_p = false;
+  return;
+
+ done:
+  free (dup_type_name);
+  free (dup_to_type);
 }
 
 rec_type_t
@@ -1294,11 +1304,11 @@ rec_type_equal_p (rec_type_t type1,
                && (type1->data.range[1] == type2->data.range[1]));
       else if (type1->kind == REC_TYPE_ENUM)
         {
-          for (i = 0; i < type1->size; i++)
+          ret = (type1->size == type2->size);
+          for (i = 0; ret && i < type1->size; i++)
             {
-              ret = ((i < type2->size)
-                     && (strcmp (type1->data.names[i],
-                                 type2->data.names[i]) == 0));
+              ret = (strcmp (type1->data.names[i],
+                             type2->data.names[i]) == 0);
             }
         }
       else if (type1->kind == REC_TYPE_REGEXP)
