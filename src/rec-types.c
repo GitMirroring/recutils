@@ -600,8 +600,18 @@ rec_type_parse_enum (const char *str, rec_type_t type)
     {
       /* Allocate space in the list of enum names if needed.  */
       if ((type->size % REC_ENUM_ALLOC_NAMES) == 0)
-        type->data.names =
-          realloc (type->data.names, ((type->size / REC_ENUM_ALLOC_NAMES) + 1) * (sizeof(char *) * REC_ENUM_ALLOC_NAMES));
+        {
+          char **tmp = 
+            realloc (type->data.names,
+                     ((type->size / REC_ENUM_ALLOC_NAMES) + 1)
+                     * (sizeof(char *) * REC_ENUM_ALLOC_NAMES));
+          if (tmp == NULL)
+            {
+              p = NULL;
+              break;
+            }
+          type->data.names = tmp;
+        }
 
       /* Skip blanks.  */
       rec_skip_blanks (&p);
@@ -636,15 +646,21 @@ rec_type_parse_enum (const char *str, rec_type_t type)
     }
 
   if (type->size == 0)
-    /* We require at least one entry in the enum.  In this case it is
-       not needed to save memory.  */
-    return NULL;
+    {
+      /* We require at least one entry in the enum.  */
+      free (type->data.names);
+      type->data.names = NULL;
+      return NULL;
+    }
 
   if (!p)
     {
       /* Free memory.  */
       for (i = 0; i < type->size; i++)
         free (type->data.names[i]);
+      free (type->data.names);
+      type->data.names = NULL;
+      type->size = 0;
     }
 
   return p;
