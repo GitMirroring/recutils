@@ -1,4 +1,4 @@
-/* -*- mode: C -*- Time-stamp: "2019-01-03 09:44:20 jemarch"
+/* -*- mode: C -*-
  *
  *       File:         testrec.c
  *       Date:         Fri Aug 23 21:41:00 2013
@@ -7,8 +7,7 @@
  *
  */
 
-/* Copyright (C) 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2022
- * Jose E. Marchesi */
+/* Copyright (C) 2013-2026 Jose E. Marchesi */
 
 /* This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -51,7 +50,7 @@ int
 testrec_builtin (WORD_LIST *list)
 {
   int res = EXECUTION_SUCCESS;
-  const char **argv;
+  char **argv;
   int argc;
   SHELL_VAR *var;
   rec_record_t record;
