@@ -18,6 +18,7 @@
 
 #include <config.h>
 
+#include <unistd.h>
 #include <getopt.h>
 #include <string.h>
 #include <stdlib.h>
@@ -253,7 +254,8 @@ void recins_parse_args (int argc,
     }
 
   if (field != NULL)
-    recutl_fatal (_("please provide a value for the field %s\n"), field_name);
+    recutl_fatal (_("please provide a value for the field %s\n"),
+                  rec_field_name (field));
 
   /* Read the name of the file where to make the insertions.  */
   if (optind < argc)
@@ -350,15 +352,21 @@ main (int argc, char *argv[])
 
   recins_parse_args (argc, argv);
 
-  db = recutl_read_db_from_file (recins_file);
-  if (!db)
-    /* Create an empty database.  */
-    db = rec_db_new ();
+  if (recins_file && (access (recins_file, F_OK) == 0))
+    recutl_fatal (_("cannot read file %s\n"), recins_file ? recins_file : "stdin");
+  else
+    {
+      db = recutl_read_db_from_file (recins_file);
+      if (!db)
+        /* Create an empty database.  */
+        db = rec_db_new ();
+    }
   recins_add_new_record (db);
 
   if (!recutl_file_is_writable (recins_file))
     {
-      recutl_error (_("file %s is not writable.\n"), recins_file);
+      recutl_error (_("file %s is not writable.\n"),
+                    recins_file ? recins_file : "stdin");
       return EXIT_FAILURE;
     }
   recutl_write_db_to_file (db, recins_file);
