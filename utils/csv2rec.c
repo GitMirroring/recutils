@@ -195,7 +195,8 @@ field_cb (void *s, size_t len, void *data)
 
       if ((ctx->num_field_names % ALLOC_FIELDS) == 0)
         ctx->field_names =
-          realloc (ctx->field_names, ((ctx->num_field_names / ALLOC_FIELDS) + 1) * (sizeof(char *) * ALLOC_FIELDS));
+          xrealloc (ctx->field_names,
+                    ((ctx->num_field_names / ALLOC_FIELDS) + 1) * (sizeof(char *) * ALLOC_FIELDS));
 
       /* Normalize the name: characters that are not valid in a field
          name (such as spaces, tabs and dots) are turned into
