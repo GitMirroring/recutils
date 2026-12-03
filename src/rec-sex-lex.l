@@ -31,6 +31,9 @@
 %option noinput
 %top {
    /* This code goes at the "top" of the generated file.  */
+
+   #define YYSTYPE SEXSTYPE
+
    #include <config.h>
    #include <rec-sex-ast.h>
    #include <rec-sex-parser.h>

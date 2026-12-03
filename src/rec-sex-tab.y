@@ -17,8 +17,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-%pure-parser
-%name-prefix "sex"
+%define api.pure
+%define api.prefix {sex}
 %parse-param {rec_sex_parser_t sex_parser}
 %lex-param { void *scanner }
 
