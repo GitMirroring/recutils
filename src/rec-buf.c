@@ -83,9 +83,9 @@ rec_buf_close (rec_buf_t buf)
 }
 
 void
-rec_buf_rewind (rec_buf_t buf, int n)
+rec_buf_rewind (rec_buf_t buf, size_t n)
 {
-  if ((buf->used - n) >= 0)
+  if (n <= buf->used)
     buf->used = buf->used - n;
 }
 
@@ -101,13 +101,19 @@ rec_buf_putc (int c, rec_buf_t buf)
   if ((buf->used + 1) > buf->size)
     {
       /* Allocate a new block */
-      buf->size = buf->size + REC_BUF_STEP;
-      buf->data = realloc (buf->data, buf->size);
+      //      buf->size = buf->size + REC_BUF_STEP;
+      //      buf->data = realloc (buf->data, buf->size);
 
-      if (!buf->data)
+      char *tmp = realloc (buf->data, buf->size + REC_BUF_STEP);
+      if (!tmp)
         /* Not enough memory.
            REC_BUF_STEP should not be 0. */
         ret = EOF;
+      else
+        {
+          buf->data = tmp;
+          buf->size = buf->size + REC_BUF_STEP;
+        }
     }
 
   if (ret != EOF)

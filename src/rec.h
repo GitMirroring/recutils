@@ -322,7 +322,7 @@ int rec_buf_putc (int c, rec_buf_t buffer);
    characters written), or EOF on error.  */
 int rec_buf_puts (const char *s, rec_buf_t buffer);
 
-void rec_buf_rewind (rec_buf_t buf, int n);
+void rec_buf_rewind (rec_buf_t buf, size_t n);
 
 /*
  * COMMENTS
@@ -625,7 +625,7 @@ const char *rec_type_rec (rec_type_t type);
 
 /* Get and set the name of a type.  Types are created anonymous by
    rec_type_new, so the getter will return NULL unless a name is
-   set.  It is also possible to set NULL for an anonymous */
+   set.  It is also possible to set NULL for an anonymous 0*/
 const char *rec_type_name (rec_type_t type);
 void rec_type_set_name (rec_type_t type, const char *name);
 
