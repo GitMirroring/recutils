@@ -394,7 +394,7 @@ rec_fex_new (const char *str,
               if (!rec_fex_parse_str_subscripts (new, str))
                 {
                   /* Out of memory or parse error.  */
-                  free (new);
+                  rec_fex_destroy (new);
                   return NULL;
                 }
             }
@@ -403,7 +403,7 @@ rec_fex_new (const char *str,
               if (!rec_fex_parse_str_simple (new, str, " \t\n"))
                 {
                   /* Out of memory or parse error.  */
-                  free (new);
+                  rec_fex_destroy (new);
                   return NULL;
                 }
             }
@@ -412,7 +412,7 @@ rec_fex_new (const char *str,
               if (!rec_fex_parse_str_simple (new, str, ","))
                 {
                   /* Out of memory or parse error.  */
-                  free (new);
+                  rec_fex_destroy (new);
                   return NULL;
                 }
             }
