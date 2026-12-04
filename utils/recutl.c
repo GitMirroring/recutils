@@ -434,7 +434,15 @@ recutl_write_db_to_file (rec_db_t db,
   rec_writer_destroy (writer);
 
   if (file_name)
-    fclose (out);
+    {
+      if (fclose (out) != 0)
+        {
+          remove (tmp_file_name);;
+          recutl_fatal (_("error writing %s\n"), file_name);
+        }
+    }
+  else if (fflush (out) != 0)
+    recutl_fatal (_("error writing %s\n"), "stdout");
 
   rec_db_destroy (db);
 
