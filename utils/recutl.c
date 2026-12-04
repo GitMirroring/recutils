@@ -410,6 +410,16 @@ recutl_write_db_to_file (rec_db_t db,
     }
 
   writer = rec_writer_new (out);
+  if (writer == NULL)
+    {
+      if (file_name)
+        {
+          fclose (out);
+          remove (tmp_file_name);
+        }
+      recutl_out_of_memory ();
+    }
+  
   rec_write_db (writer, db);
 
   if (file_name)
