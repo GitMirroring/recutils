@@ -142,6 +142,20 @@ rec_fex_parse_str_simple (rec_fex_t new,
               elem->str = strdup (elem_str);
               elem->min = -1;
               elem->max = -1;
+
+              /* We have room for a limited number of elements in the
+                 fex.  */
+              if (new->num_elems >= REC_FEX_MAX_ELEMS)
+                {
+                  free (elem->function_name);
+                  free (elem->rewrite_to);
+                  free (elem->field_name);
+                  free (elem->str);
+                  free (elem);
+                  res = false;
+                  break;
+                }
+
               new->elems[new->num_elems++] = elem;
             }
           else
@@ -345,17 +359,31 @@ rec_fex_parse_str_subscripts (rec_fex_t new,
           /* Parse error.  */
           for (i = 0; i < new->num_elems; i++)
             {
+              free (new->elems[i]->rewrite_to);
               free (new->elems[i]->field_name);
+              free (new->elems[i]->function_name);
               free (new->elems[i]->str);
               free (new->elems[i]);
             }
+          new->num_elems = 0;
 
           free (elem);
           res = false;
           break;
         }
 
-      /* Add the elem to the FEX.  */
+      /* Add the elem to the FEX, but check first whether we are
+         overflowing the maximum number of elements we can hold .  */
+      if (new->num_elems >= REC_FEX_MAX_ELEMS)
+        {
+          free (elem->function_name);
+          free (elem->rewrite_to);
+          free (elem->field_name);
+          free (elem->str);
+          free (elem);
+          res = false;
+          break;
+        }
       new->elems[new->num_elems++] = elem;
     }
   while ((elem_str = strsep (&fex_str, ",")));
