@@ -160,9 +160,11 @@ recfmt_apply_template (rec_record_t record,
   size_t tmp_size;
   size_t result_size;
   char *p;
-  regex_t regexp;
   regmatch_t matches;
   char *subst_str;
+
+  static bool tag_regexp_compiled = false;
+  static regex_t tag_regexp;
 
   /* Replace occurrences of:
 
@@ -174,14 +176,18 @@ recfmt_apply_template (rec_record_t record,
      slot with the empty string.
   */
 
-  if (regcomp (&regexp, "\\{\\{" "[^{}]*" "\\}\\}", REG_EXTENDED) != 0)
-    recutl_fatal (_("recfmt_apply_template: error compiling regexp.\
+  if (!tag_regexp_compiled)
+    {
+      if (regcomp (&tag_regexp, "\\{\\{" "[^{}]*" "\\}\\}", REG_EXTENDED) != 0)
+        recutl_fatal (_("recfmt_apply_template: error compiling regexp.\
  Please report this.\n"));
+      tag_regexp_compiled = true;
+    }
 
   result_buf = rec_buf_new (&result, &result_size);
   p = template;
   while (*p
-         && (regexec (&regexp, p, 1, &matches, 0) == 0)
+         && (regexec (&tag_regexp, p, 1, &matches, 0) == 0)
          && (matches.rm_so != -1))
     {
       /* Add the prolog, if any.  */
@@ -244,10 +250,8 @@ recfmt_process_db (rec_db_t db, char *template)
           /* Apply the template to this record.  */
           result = recfmt_apply_template (record, template);
           if (result && (*result != '\0'))
-            {
-              printf ("%s", result);
-              free (result);
-            }
+            printf ("%s", result);
+          free (result);
         }
 
       rec_mset_iterator_free (&iter);
