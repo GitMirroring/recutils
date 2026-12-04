@@ -419,8 +419,19 @@ recutl_write_db_to_file (rec_db_t db,
         }
       recutl_out_of_memory ();
     }
-  
-  rec_write_db (writer, db);
+
+  if (!rec_write_db (writer, db))
+    {
+      rec_writer_destroy (writer);
+      if (file_name)
+        {
+          fclose (out);
+          remove (tmp_file_name);
+        }
+      recutl_fatal (_("error writing %s\n"), file_name ? file_name : "stdout");
+    }
+
+  rec_writer_destroy (writer);
 
   if (file_name)
     fclose (out);
