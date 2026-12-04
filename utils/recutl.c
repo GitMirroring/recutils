@@ -402,6 +402,11 @@ recutl_write_db_to_file (rec_db_t db,
         recutl_fatal (_("cannot create a unique name.\n"));
 
       out = fdopen (des, "w+");
+      if (out == NULL)
+        {
+          remove (tmp_file_name);
+          recutl_fatal (_("cannot open %s for writing\n"), tmp_file_name);
+        }
     }
 
   writer = rec_writer_new (out);
