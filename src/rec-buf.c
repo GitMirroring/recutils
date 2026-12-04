@@ -90,12 +90,9 @@ rec_buf_rewind (rec_buf_t buf, size_t n)
 }
 
 int
-rec_buf_putc (int c, rec_buf_t buf)
+rec_buf_putc (char c, rec_buf_t buf)
 {
   unsigned int ret;
-
-  if (c == EOF)
-    return EOF;
 
   ret = (unsigned int) c;
   if ((buf->used + 1) > buf->size)

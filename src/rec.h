@@ -317,7 +317,7 @@ void rec_buf_close (rec_buf_t buffer);
 
 /* rec_buf_putc returns the character written as an unsigned char cast
    to an int, or EOF on error.  */
-int rec_buf_putc (int c, rec_buf_t buffer);
+int rec_buf_putc (char c, rec_buf_t buffer);
 /* rec_buf_puts returns a non-negative number on success (number of
    characters written), or EOF on error.  */
 int rec_buf_puts (const char *s, rec_buf_t buffer);
