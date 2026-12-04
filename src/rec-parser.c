@@ -126,28 +126,28 @@ rec_parser_getc (rec_parser_t parser)
 
 int
 rec_parser_ungetc (rec_parser_t parser,
-                   int ci)
+                   char c)
 {
   int res;
 
   /* Update statistics.  */
   parser->character--;
-  if (((char) ci) == '\n')
+  if (c == '\n')
     parser->line--;
 
   /* Unread the character, depending on the backend used (memory or
      file).  */
   if (parser->in_file)
     {
-      res = ungetc (ci, parser->in_file);
-      if (res != ci)
+      res = ungetc (c, parser->in_file);
+      if (res != (int) c)
         parser->error = REC_PARSER_EUNGETC;
     }
   else if (parser->in_buffer)
     {
       if (parser->p > parser->in_buffer)
         {
-          res = ci; /* Emulate ungetc. */
+          res = (int) c; /* Emulate ungetc. */
           parser->p--;
         }
       else
@@ -211,7 +211,7 @@ rec_expect (rec_parser_t parser,
           if (c != str[counter])
             {
               /* Not match */
-              rec_parser_ungetc (parser, ci);
+              rec_parser_ungetc (parser, c);
               found = false;
               break;
             }
@@ -260,7 +260,7 @@ rec_parse_field_value (rec_parser_t parser,
       if ((prev_newline) && (c != '+'))
         {
           /* End of value */
-          rec_parser_ungetc (parser, ci);
+          rec_parser_ungetc (parser, c);
           rec_buf_rewind (buf, 1);
           break;
         }
@@ -298,7 +298,7 @@ rec_parse_field_value (rec_parser_t parser,
                       break;
                     }
 
-                  if (rec_parser_ungetc (parser, ci2)
+                  if (rec_parser_ungetc (parser, c2)
                       != ci2)
                     {
                       ret = false;
@@ -330,7 +330,7 @@ rec_parse_field_value (rec_parser_t parser,
                      processed in the next iteration. */
                   if (c2 != ' ')
                     {
-                      if (rec_parser_ungetc (parser, ci2) != ci2)
+                      if (rec_parser_ungetc (parser, c2) != c2)
                         {
                           ret = false;
                           break;
@@ -429,7 +429,7 @@ rec_parse_comment (rec_parser_t parser, rec_comment_t *comment)
 
               if (c != '#')
                 {
-                  rec_parser_ungetc (parser, ci);
+                  rec_parser_ungetc (parser, c);
                   break;
                 }
               else
@@ -827,7 +827,7 @@ rec_parse_record (rec_parser_t parser,
 
       if (c == '#')
         {
-          rec_parser_ungetc (parser, ci);
+          rec_parser_ungetc (parser, c);
           if (rec_parse_comment (parser, &comment))
             /* Add the comment to the record.  */
             rec_mset_append (rec_record_mset (new), MSET_COMMENT, (void *) comment, MSET_ANY);
@@ -860,7 +860,7 @@ rec_parse_record (rec_parser_t parser,
       else
         {
           /* Try to parse a field */
-          rec_parser_ungetc (parser, ci);
+          rec_parser_ungetc (parser, c);
           if (rec_parse_field (parser, &field))
             /* Add the field to the record */
             rec_mset_append (rec_record_mset (new), MSET_FIELD, (void *) field, MSET_ANY);
