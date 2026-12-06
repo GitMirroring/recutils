@@ -19,6 +19,8 @@
 #ifndef RECUTL_H
 #define RECUTL_H
 
+#include <errno.h>
+#include <stdlib.h>
 #include <progname.h>
 
 /*
@@ -118,11 +120,13 @@
                                                                 \
     {                                                           \
       char *end;                                                \
-      long int li = strtol (optarg, &end, 0);                   \
-      if (*end != '\0')                                         \
-        recutl_fatal ("invalid number in -m\n");                \
+      long int li;                                              \
+      errno = 0;                                                \
+      li = strtol (optarg, &end, 10);                           \
+      if (*optarg == '\0' || *end != '\0' || errno == ERANGE || li < 0) \
+        recutl_fatal ("invalid number in -m\n");                        \
                                                                 \
-      recutl_random = li;                                       \
+      recutl_random = (size_t) li;                              \
     }                                                           \
     break;                                                      \
   case QUICK_ARG:                                               \
