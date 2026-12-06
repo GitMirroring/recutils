@@ -1884,6 +1884,12 @@ test_tool recsel-ignored-first-blanks ok \
 bar: v2
 '
 
+test_tool recsel-random-on-empty ok \
+          recsel \
+          '-t Foo -m1' \
+          empty-rset \
+          ''
+
 #
 # Cleanup
 #
