@@ -180,9 +180,11 @@ rec_fex_parse_str_simple (rec_fex_t new,
         {
           free (new->elems[i]->rewrite_to);
           free (new->elems[i]->field_name);
+          free (new->elems[i]->function_name);
           free (new->elems[i]->str);
           free (new->elems[i]);
         }
+      new->num_elems = 0;
     }
 
   free (fex_str_orig);
