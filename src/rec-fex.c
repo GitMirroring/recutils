@@ -196,7 +196,6 @@ rec_fex_parse_elem (rec_fex_elem_t elem,
   bool ret;
   const char *p;
 
-  ret = true;
   p = str;
 
   /* 'Empty' part.  */
@@ -220,11 +219,7 @@ rec_fex_parse_elem (rec_fex_elem_t elem,
       if (!rec_parse_regexp (&p,
                              "^" REC_FEX_FUNCTION_NAME,
                              &(elem->function_name)))
-        {
-          /* Parse error.  */
-          free (elem->str);
-          return false;
-        }
+        goto error;
 
       p++; /* Skip the ( */
     }
@@ -233,11 +228,7 @@ rec_fex_parse_elem (rec_fex_elem_t elem,
   if (!rec_parse_regexp (&p,
                          "^" REC_FNAME_RE,
                          &(elem->field_name)))
-    {
-      /* Parse error.  */
-      free (elem->str);
-      return false;
-    }
+    goto error;
 
   /* Get the subname and modify the name accordingly, if it
      exists.  */
@@ -249,11 +240,7 @@ rec_fex_parse_elem (rec_fex_elem_t elem,
       if (!rec_parse_regexp (&p,
                              "^" REC_FNAME_RE,
                              &subname))
-        {
-          /* Parse error.  */
-          free (elem->str);
-          return false;
-        }
+        goto error;
 
       /* Concatenate the field_name and the subname.  */
       elem->field_name = rec_concat_strings (elem->field_name, "_", subname);
@@ -265,46 +252,25 @@ rec_fex_parse_elem (rec_fex_elem_t elem,
       p++;
       /* First subscript in range.  */
       if (!rec_parse_int (&p, &(elem->min)))
-        {
-          /* Parse error.  */
-          free (elem->str);
-          free (elem->field_name);
-          return false;
-        }
+        goto error;
 
       if (elem->min < 0)
-        {
-          free (elem->str);
-          free (elem->field_name);
-          return false;
-        }
+        goto error;
 
       if (*p == '-')
         {
           p++;
           /* Second subscript in range.  */
           if (!rec_parse_int (&p, &(elem->max)))
-            {
-              /* Parse error.  */
-              free (elem->str);
-              free (elem->field_name);
-              return false;
-            }
+            goto error;
 
           if ((elem->max < 0) || (elem->max < elem->min))
-            {
-              free (elem->str);
-              free (elem->field_name);
-            }
+            goto error;
         }
 
       if (*p != ']')
-        {
-          /* Parse error.  */
-          free (elem->str);
-          free (elem->field_name);
-          return false;
-        }
+        goto error;
+
       p++; /* Skip the ]  */
     }
 
@@ -320,23 +286,24 @@ rec_fex_parse_elem (rec_fex_elem_t elem,
       if (!rec_parse_regexp (&p,
                              "^" REC_FNAME_RE,
                              &(elem->rewrite_to)))
-        {
-          /* Parse error.  */
-          free (elem->str);
-          free (elem->field_name);
-          return false;
-        }
+        goto error;
     }
 
   if (*p != '\0')
-    {
-      free (elem->str);
-      free (elem->field_name);
-      free (elem->rewrite_to);
-      return false;
-    }
+    goto error;
 
-  return ret;
+  return true;
+
+ error:
+  free (elem->str);
+  elem->str = NULL;
+  free (elem->field_name);
+  elem->field_name = NULL;
+  free (elem->rewrite_to);
+  elem->rewrite_to = NULL;
+  free (elem->function_name);
+  elem->function_name = NULL;
+  return false;
 }
 
 static bool
