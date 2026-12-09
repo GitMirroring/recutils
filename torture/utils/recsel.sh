@@ -1890,6 +1890,16 @@ test_tool recsel-random-on-empty ok \
           empty-rset \
           ''
 
+test_tool recsel-invalid-subscripts-1 xfail \
+          recsl \
+          "-p 'Foo[3-0]'" \
+          empty-rset
+
+test_tool recsel-invalid-subscripts-2 xfail \
+          recsl \
+          "-p 'Foo[-1]'" \
+          empty-rset
+
 #
 # Cleanup
 #

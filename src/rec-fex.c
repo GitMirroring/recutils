@@ -272,6 +272,13 @@ rec_fex_parse_elem (rec_fex_elem_t elem,
           return false;
         }
 
+      if (elem->min < 0)
+        {
+          free (elem->str);
+          free (elem->field_name);
+          return false;
+        }
+
       if (*p == '-')
         {
           p++;
@@ -282,6 +289,12 @@ rec_fex_parse_elem (rec_fex_elem_t elem,
               free (elem->str);
               free (elem->field_name);
               return false;
+            }
+
+          if ((elem->max < 0) || (elem->max < elem->min))
+            {
+              free (elem->str);
+              free (elem->field_name);
             }
         }
 
